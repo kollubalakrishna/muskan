@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muskan Beauty Salon | Al Wizarat, Riyadh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { 900: '#060e1f', 800: '#0a1628', 700: '#0f2044', 600: '#132d5e', 500: '#1a3a7a' },
+                        gold: { 100: '#f5ecd7', 200: '#e8d5a3', 300: '#d4b878', 400: '#c9a96e', 500: '#b8943d', 600: '#9a7a2e' },
+                        cream: '#f5f0e8'
+                    },
+                    fontFamily: { inter: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #060e1f;
+            color: #f5f0e8;
+            overflow-x: hidden
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #060e1f
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c9a96e;
+            border-radius: 3px
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0)
+            }
+
+            100% {
+                transform: translateX(-50%)
+            }
+        }
+
+        .marquee-track {
+            animation: marquee 28s linear infinite
+        }
+
+        .marquee-track:hover {
+            animation-play-state: paused
+        }
+
+        .glass {
+            background: rgba(15, 32, 68, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(201, 169, 110, 0.15)
+        }
+
+        .glass-gold {
+            background: rgba(201, 169, 110, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(201, 169, 110, 0.2)
+        }
+
+        .header-solid {
+            background: rgba(10, 22, 40, 0.95) !important;
+            backdrop-filter: blur(24px) !important;
+            border-bottom: 1px solid rgba(201, 169, 110, 0.1)
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .animate-in {
+            opacity: 0
+        }
+
+        .animate-in.visible {
+            animation: fadeInUp 0.8s ease-out forwards
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center
+            }
+
+            100% {
+                background-position: 200% center
+            }
+        }
+
+        .gold-shimmer {
+            background: linear-gradient(90deg, #c9a96e 0%, #e8d5a3 25%, #f5ecd7 50%, #e8d5a3 75%, #c9a96e 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: scale(1);
+                opacity: 0.6
+            }
+
+            100% {
+                transform: scale(1.8);
+                opacity: 0
+            }
+        }
+
+        .pulse-ring::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 2px solid #c9a96e;
+            animation: pulseRing 2s ease-out infinite
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: 320px;
+            background: #0a1628;
+            z-index: 50;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0)
+        }
+
+        [dir="rtl"] .mobile-menu {
+            right: auto;
+            left: 0;
+            transform: translateX(-100%)
+        }
+
+        [dir="rtl"] .mobile-menu.open {
+            transform: translateX(0)
+        }
+
+        .mobile-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease
+        }
+
+        .mobile-overlay.open {
+            opacity: 1;
+            pointer-events: auto
+        }
+
+        .testimonial-track {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08)
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-6px)
+            }
+        }
+
+        .float-anim {
+            animation: float 3s ease-in-out infinite
+        }
+
+        .modal-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto
+        }
+
+        .modal-content {
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)
+        }
+
+        .modal-overlay.open .modal-content {
+            transform: scale(1) translateY(0)
+        }
+
+        .gold-line {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, #c9a96e, #e8d5a3)
+        }
+
+        [dir="rtl"] .marquee-track {
+            animation-direction: reverse
+        }
+
+        .enquiry-float-pos {
+            left: 1.5rem;
+            right: auto
+        }
+
+        [dir="rtl"] .enquiry-float-pos {
+            left: auto;
+            right: 1.5rem
+        }
+
+        .enquiry-btn-rotate {
+            transform: rotate(-90deg)
+        }
+
+        [dir="rtl"] .enquiry-btn-rotate {
+            transform: rotate(90deg)
+        }
+
+        .social-float-pos {
+            right: 1.5rem;
+            left: auto
+        }
+
+        [dir="rtl"] .social-float-pos {
+            right: auto;
+            left: 1.5rem
+        }
+
+        .treatment-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: #c9a96e;
+            transition: width 0.4s ease
+        }
+
+        .treatment-card:hover::after {
+            width: 80%
+        }
+
+        .social-icon {
+            transition: all 0.3s ease
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            background: #c9a96e !important
+        }
+
+        .social-icon:hover svg {
+            stroke: #060e1f !important
+        }
+
+        .svg-social {
+            width: 18px;
+            height: 18px;
+            stroke: #c9a96e;
+            stroke-width: 2;
+            fill: none
+        }
+
+        .social-icon:hover .svg-social {
+            stroke: #060e1f
+        }
+
+        .indian-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a96e' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========== MARQUEE ========== -->
+    <div class="bg-gold-500 text-navy-900 py-2 relative z-50 overflow-hidden">
+        <div class="flex whitespace-nowrap marquee-track">
+            <span class="mx-8 text-xs font-semibold tracking-wider uppercase">✦ Muskan Beauty — Al Wizarat, Riyadh
+                ✦</span>
+            <span class="mx-8 text-xs font-semibold tracking-wider uppercase">✦ 4.6★ with 326+ Google Reviews ✦</span>
+            <span class="mx-8 text-xs font-semibold tracking-wider uppercase">✦ Expert Indian Beauty Specialists
+                ✦</span>
+            <span class="mx-8 text-xs font-semibold tracking-wider uppercase">✦ Open Daily Until 10:30 PM ✦</span>
+            <span class="mx-8 text-xs font-semibold tracking-wider uppercase">✦ Bridal Mehndi & Makeup — Book Your Slot
+                ✦</span>
+            <span class="mx-8 text-xs font-semibold tracking-wider uppercase">✦ Muskan Beauty — Al Wizarat, Riyadh
+                ✦</span>
+            <span class="mx-8 text-xs font-semibold tracking-wider uppercase">✦ 4.6★ with 326+ Google Reviews ✦</span>
+            <span class="mx-8 text-xs font-semibold tracking-wider uppercase">✦ Expert Indian Beauty Specialists
+                ✦</span>
+            <span class="mx-8 text-xs font-semibold tracking-wider uppercase">✦ Open Daily Until 10:30 PM ✦</span>
+            <span class="mx-8 text-xs font-semibold tracking-wider uppercase">✦ Bridal Mehndi & Makeup — Book Your Slot
+                ✦</span>
+        </div>
+    </div>
+
+    <!-- ========== HEADER ========== -->
+    <header id="mainHeader" class="fixed top-8 left-0 right-0 z-40 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass rounded-2xl px-6 py-4 flex items-center justify-between">
+                <a href="#" class="flex items-center gap-3 flex-shrink-0">
+                    <div
+                        class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-300 to-gold-500 flex items-center justify-center">
+                        <span class="text-navy-900 font-bold text-sm">M</span>
+                    </div>
+                    <div class="hidden sm:block">
+                        <p class="text-gold-300 font-semibold text-sm leading-tight">Muskan Beauty</p>
+                        <p class="text-gold-400/60 text-[10px] tracking-[0.2em] uppercase">Indian Beauty Salon · Riyadh
+                        </p>
+                    </div>
+                </a>
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#about" class="text-cream/70 hover:text-gold-300 text-sm font-medium transition-colors"
+                        data-en="About" data-ar="من نحن">About</a>
+                    <a href="#services" class="text-cream/70 hover:text-gold-300 text-sm font-medium transition-colors"
+                        data-en="Services" data-ar="الخدمات">Services</a>
+                    <a href="#bridal" class="text-cream/70 hover:text-gold-300 text-sm font-medium transition-colors"
+                        data-en="Bridal" data-ar="العروس">Bridal</a>
+                    <a href="#gallery" class="text-cream/70 hover:text-gold-300 text-sm font-medium transition-colors"
+                        data-en="Gallery" data-ar="معرض الصور">Gallery</a>
+                    <a href="#pricing" class="text-cream/70 hover:text-gold-300 text-sm font-medium transition-colors"
+                        data-en="Pricing" data-ar="الأسعار">Pricing</a>
+                    <a href="#contact" class="text-cream/70 hover:text-gold-300 text-sm font-medium transition-colors"
+                        data-en="Contact" data-ar="تواصل">Contact</a>
+                </nav>
+                <div class="flex items-center gap-3">
+                    <button id="langToggle"
+                        class="hidden sm:flex items-center gap-2 text-gold-300 border border-gold-400/30 rounded-full px-3 py-1.5 text-xs font-medium hover:bg-gold-400/10 transition-all">
+                        <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                        <span id="langLabel">العربية</span>
+                    </button>
+                    <a href="tel:+966539868999"
+                        class="hidden md:inline-flex bg-gradient-to-r from-gold-400 to-gold-500 text-navy-900 px-5 py-2.5 rounded-full text-xs font-semibold hover:from-gold-300 hover:to-gold-400 transition-all shadow-lg shadow-gold-500/20">
+                        <span data-en="Call Now" data-ar="اتصل الآن">Call Now</span>
+                    </a>
+                    <button id="menuToggle" class="lg:hidden text-gold-300 p-1"><i data-lucide="menu"
+                            class="w-6 h-6"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== MOBILE MENU ========== -->
+    <div id="mobileOverlay" class="mobile-overlay fixed inset-0 bg-navy-900/80 z-[49] backdrop-blur-sm"></div>
+    <div id="mobileMenu" class="mobile-menu">
+        <div class="flex items-center justify-between mb-10">
+            <p class="text-gold-300 font-semibold" data-en="Menu" data-ar="القائمة">Menu</p>
+            <button id="menuClose" class="text-gold-300 hover:text-cream transition-colors"><i data-lucide="x"
+                    class="w-6 h-6"></i></button>
+        </div>
+        <nav class="flex flex-col gap-6">
+            <a href="#about" class="mobile-link text-cream/80 hover:text-gold-300 text-lg font-light transition-colors"
+                data-en="About" data-ar="من نحن">About</a>
+            <a href="#services"
+                class="mobile-link text-cream/80 hover:text-gold-300 text-lg font-light transition-colors"
+                data-en="Services" data-ar="الخدمات">Services</a>
+            <a href="#bridal" class="mobile-link text-cream/80 hover:text-gold-300 text-lg font-light transition-colors"
+                data-en="Bridal" data-ar="العروس">Bridal</a>
+            <a href="#gallery"
+                class="mobile-link text-cream/80 hover:text-gold-300 text-lg font-light transition-colors"
+                data-en="Gallery" data-ar="معرض الصور">Gallery</a>
+            <a href="#pricing"
+                class="mobile-link text-cream/80 hover:text-gold-300 text-lg font-light transition-colors"
+                data-en="Pricing" data-ar="الأسعار">Pricing</a>
+            <a href="#contact"
+                class="mobile-link text-cream/80 hover:text-gold-300 text-lg font-light transition-colors"
+                data-en="Contact" data-ar="تواصل">Contact</a>
+        </nav>
+        <div class="mt-auto">
+            <div class="gold-line mb-6"></div>
+            <button id="langToggleMobile"
+                class="flex items-center gap-2 text-gold-300 border border-gold-400/30 rounded-full px-4 py-2 text-sm font-medium hover:bg-gold-400/10 transition-all w-full justify-center mb-4">
+                <i data-lucide="globe" class="w-4 h-4"></i>
+                <span id="langLabelMobile">العربية</span>
+            </button>
+            <a href="tel:+966539868999"
+                class="block text-center bg-gradient-to-r from-gold-400 to-gold-500 text-navy-900 px-5 py-3 rounded-full text-sm font-semibold">
+                <span data-en="Call Now" data-ar="اتصل الآن">Call Now</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ========== FLOATING SOCIAL ========== -->
+    <div class="social-float-pos fixed bottom-6 z-40 flex flex-col gap-3">
+        <a href="tel:+966539868999"
+            class="social-icon w-10 h-10 rounded-full bg-navy-700 border border-gold-400/20 flex items-center justify-center shadow-lg">
+            <svg class="svg-social" viewBox="0 0 24 24">
+                <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+        </a>
+        <a href="#"
+            class="social-icon w-10 h-10 rounded-full bg-navy-700 border border-gold-400/20 flex items-center justify-center shadow-lg">
+            <svg class="svg-social" viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+        </a>
+        <a href="#"
+            class="social-icon w-10 h-10 rounded-full bg-navy-700 border border-gold-400/20 flex items-center justify-center shadow-lg">
+            <svg class="svg-social" viewBox="0 0 24 24">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+        </a>
+    </div>
+
+    <!-- ========== FLOATING BOOK NOW ========== -->
+    <div class="enquiry-float-pos fixed top-1/2 -translate-y-1/2 z-40 hidden md:block">
+        <a href="tel:+966539868999"
+            class="pulse-ring relative bg-gradient-to-r from-gold-400 to-gold-500 text-navy-900 px-5 py-3 rounded-full text-xs font-bold tracking-wider uppercase shadow-2xl shadow-gold-500/30 hover:from-gold-300 hover:to-gold-400 transition-all duration-300 whitespace-nowrap enquiry-btn-rotate">
+            <span data-en="✦ Call Now ✦" data-ar="✦ اتصل الآن ✦">✦ Call Now ✦</span>
+        </a>
+    </div>
+
+    <!-- ========== ENQUIRY MODAL ========== -->
+    <div id="enquiryModal"
+        class="modal-overlay fixed inset-0 z-[60] flex items-center justify-center p-4 bg-navy-900/70 backdrop-blur-md">
+        <div class="modal-content glass rounded-3xl p-8 w-full max-w-md relative">
+            <button onclick="closeModal()"
+                class="absolute top-4 right-4 text-gold-300 hover:text-cream transition-colors"><i data-lucide="x"
+                    class="w-5 h-5"></i></button>
+            <div class="text-center mb-6">
+                <div
+                    class="w-14 h-14 rounded-full bg-gradient-to-br from-gold-300 to-gold-500 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="sparkles" class="w-6 h-6 text-navy-900"></i></div>
+                <h3 class="text-gold-300 text-xl font-semibold" data-en="Book an Appointment" data-ar="احجزي موعدك">Book
+                    an Appointment</h3>
+                <p class="text-cream/50 text-sm mt-1" data-en="Call us or fill in the form below"
+                    data-ar="اتصلي بنا أو املأي النموذج أدناه">Call us or fill in the form below</p>
+            </div>
+            <form id="enquiryForm" class="space-y-4" onsubmit="submitEnquiry(event)">
+                <input type="text" placeholder="Your Name" required
+                    class="w-full bg-navy-900/60 border border-gold-400/20 rounded-xl px-4 py-3 text-cream placeholder-cream/30 text-sm focus:outline-none focus:border-gold-400/50 transition-colors"
+                    data-en-placeholder="Your Name" data-ar-placeholder="اسمك">
+                <input type="tel" placeholder="Phone Number" required
+                    class="w-full bg-navy-900/60 border border-gold-400/20 rounded-xl px-4 py-3 text-cream placeholder-cream/30 text-sm focus:outline-none focus:border-gold-400/50 transition-colors"
+                    data-en-placeholder="Phone Number" data-ar-placeholder="رقم الهاتف">
+                <select
+                    class="w-full bg-navy-900/60 border border-gold-400/20 rounded-xl px-4 py-3 text-cream/50 text-sm focus:outline-none focus:border-gold-400/50 transition-colors appearance-none">
+                    <option value="" data-en="Select Service" data-ar="اختر الخدمة">Select Service</option>
+                    <option value="threading" data-en="Threading & Waxing" data-ar="خيوط وشمع">Threading & Waxing
+                    </option>
+                    <option value="facial" data-en="Facial Treatment" data-ar="علاج الوجه">Facial Treatment</option>
+                    <option value="bridal" data-en="Bridal Package" data-ar="باقة العروس">Bridal Package</option>
+                    <option value="mehndi" data-en="Mehndi / Henna" data-ar="حناء / ميهندي">Mehndi / Henna</option>
+                    <option value="hair" data-en="Hair Styling" data-ar="تصفيف الشعر">Hair Styling</option>
+                    <option value="other" data-en="Other" data-ar="أخرى">Other</option>
+                </select>
+                <textarea placeholder="Your Message" rows="3"
+                    class="w-full bg-navy-900/60 border border-gold-400/20 rounded-xl px-4 py-3 text-cream placeholder-cream/30 text-sm focus:outline-none focus:border-gold-400/50 transition-colors resize-none"
+                    data-en-placeholder="Your Message" data-ar-placeholder="رسالتك"></textarea>
+                <button type="submit"
+                    class="w-full bg-gradient-to-r from-gold-400 to-gold-500 text-navy-900 py-3 rounded-xl font-semibold text-sm hover:from-gold-300 hover:to-gold-400 transition-all shadow-lg shadow-gold-500/20"
+                    data-en="Send Enquiry" data-ar="إرسال الاستفسار">Send Enquiry</button>
+            </form>
+            <div class="mt-4 text-center">
+                <p class="text-cream/30 text-xs mb-2" data-en="Or call directly" data-ar="أو اتصلي مباشرة">Or call
+                    directly</p>
+                <a href="tel:+966539868999"
+                    class="text-gold-300 font-semibold text-lg hover:text-gold-200 transition-colors">+966 53 986
+                    8999</a>
+            </div>
+            <div id="enquirySuccess" class="hidden text-center py-8">
+                <div class="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-4"><i
+                        data-lucide="check" class="w-8 h-8 text-green-400"></i></div>
+                <p class="text-gold-300 font-semibold text-lg" data-en="Thank You!" data-ar="شكراً لك!">Thank You!</p>
+                <p class="text-cream/50 text-sm mt-2" data-en="We'll contact you shortly."
+                    data-ar="سنتواصل معك قريباً.">We'll contact you shortly.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SECTION 1: HERO ========== -->
+    <section class="relative min-h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1920&h=1080&fit=crop&q=80"
+                alt="Muskan Beauty Salon" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-navy-900 via-navy-900/92 to-navy-900/60"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-transparent to-navy-900/40"></div>
+        </div>
+        <div class="absolute top-20 right-20 w-72 h-72 bg-gold-400/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 left-20 w-96 h-96 bg-gold-400/3 rounded-full blur-3xl"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="animate-in">
+                    <div
+                        class="inline-flex items-center gap-2 bg-gold-400/10 border border-gold-400/20 rounded-full px-4 py-1.5 mb-6">
+                        <div class="w-1.5 h-1.5 bg-gold-400 rounded-full"></div>
+                        <span class="text-gold-300 text-xs font-medium tracking-wider uppercase"
+                            data-en="Indian Beauty Salon · Al Wizarat" data-ar="صالون تجميل هندي · الوزارات">Indian
+                            Beauty Salon · Al Wizarat</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.1] tracking-tight mb-6">
+                        <span class="text-cream" data-en="Where Indian " data-ar="حيث يلتقي الجمال الهندي بـ">Where
+                            Indian </span>
+                        <span class="gold-shimmer" data-en="Beauty Shines" data-ar="بالإشراق">Beauty Shines</span>
+                    </h1>
+                    <p class="text-cream/60 text-base sm:text-lg font-light leading-relaxed mb-8 max-w-lg"
+                        data-en="Riyadh's beloved Indian beauty parlour. From traditional threading to stunning bridal makeovers, we bring the warmth and artistry of Indian beauty to Al Wizarat."
+                        data-ar="صالون التجميل الهندي المحبوب في الرياض. من الخيوط التقليدية إلى المكياج المذهل للعروس، نقدم دفء وفن الجمال الهندي في حي الوزارات.">
+                        Riyadh's beloved Indian beauty parlour. From traditional threading to stunning bridal makeovers,
+                        we bring the warmth and artistry of Indian beauty to Al Wizarat.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#services"
+                            class="bg-gradient-to-r from-gold-400 to-gold-500 text-navy-900 px-8 py-3.5 rounded-full text-sm font-semibold hover:from-gold-300 hover:to-gold-400 transition-all shadow-xl shadow-gold-500/20 inline-flex items-center gap-2">
+                            <span data-en="Our Services" data-ar="خدماتنا">Our Services</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="tel:+966539868999"
+                            class="border border-gold-400/30 text-gold-300 px-8 py-3.5 rounded-full text-sm font-medium hover:bg-gold-400/10 transition-all inline-flex items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            <span data-en="Call Us" data-ar="اتصلي بنا">Call Us</span>
+                        </a>
+                    </div>
+                    <div class="flex gap-8 mt-12 pt-8 border-t border-gold-400/10">
+                        <div>
+                            <p class="text-2xl font-semibold text-gold-300">4.6<span
+                                    class="text-gold-400 text-sm">★</span></p>
+                            <p class="text-cream/40 text-xs mt-1" data-en="Google Rating" data-ar="تقييم جوجل">Google
+                                Rating</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-semibold text-gold-300">326+</p>
+                            <p class="text-cream/40 text-xs mt-1" data-en="Reviews" data-ar="تقييم">Reviews</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-semibold text-gold-300">8+</p>
+                            <p class="text-cream/40 text-xs mt-1" data-en="Years in Riyadh" data-ar="سنوات في الرياض">
+                                Years in Riyadh</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="animate-in hidden lg:block" style="animation-delay:0.3s">
+                    <div class="relative">
+                        <div
+                            class="absolute -inset-4 bg-gradient-to-br from-gold-400/20 to-transparent rounded-3xl blur-2xl">
+                        </div>
+                        <div class="relative rounded-3xl overflow-hidden border border-gold-400/20 shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=750&fit=crop&q=80"
+                                alt="Salon Interior" class="w-full h-[500px] object-cover">
+                            <div
+                                class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-navy-900 to-transparent">
+                                <p class="text-gold-300 text-sm font-medium" data-en="Muskan Beauty Experience"
+                                    data-ar="تجربة مسكان بيوتي">Muskan Beauty Experience</p>
+                                <p class="text-cream/50 text-xs mt-1" data-en="Al Wizarat, Riyadh 12626"
+                                    data-ar="الوزارات، الرياض 12626">Al Wizarat, Riyadh 12626</p>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 glass-gold rounded-2xl p-4 float-anim">
+                            <p class="text-gold-300 text-xs font-semibold">Indian</p>
+                            <p class="text-gold-400/60 text-[10px]" data-en="Beauty Specialists"
+                                data-ar="خبيرات تجميل هنديات">Beauty Specialists</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-cream/30 text-[10px] tracking-widest uppercase" data-en="Scroll"
+                data-ar="مرر">Scroll</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-gold-400/50"></i>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 2: ABOUT ========== -->
+    <section id="about" class="py-24 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold-400/20 to-transparent">
+        </div>
+        <div class="absolute top-1/2 right-0 w-80 h-80 bg-gold-400/3 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="animate-in relative">
+                    <div class="relative rounded-3xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=700&h=900&fit=crop&q=80"
+                            alt="Inside Muskan Beauty" class="w-full h-[500px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-900/50 to-transparent"></div>
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 lg:-right-8 glass-gold rounded-2xl p-6">
+                        <p class="text-gold-300 text-3xl font-bold">326+</p>
+                        <p class="text-gold-400/60 text-xs mt-1" data-en="Happy Reviews" data-ar="تقييمات سعيدة">Happy
+                            Reviews</p>
+                    </div>
+                    <div
+                        class="absolute -top-3 -left-3 w-20 h-20 border-t-2 border-l-2 border-gold-400/30 rounded-tl-3xl">
+                    </div>
+                </div>
+                <div class="animate-in">
+                    <div class="inline-flex items-center gap-2 mb-4">
+                        <div class="gold-line"></div><span
+                            class="text-gold-400 text-xs font-medium tracking-[0.2em] uppercase" data-en="About Muskan"
+                            data-ar="عن مسكان">About Muskan</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-6">
+                        <span class="text-cream" data-en="Al Wizarat's Favourite " data-ar="المفضلة في الوزارات ">Al
+                            Wizarat's Favourite </span>
+                        <span class="text-gold-300" data-en="Indian Beauty Parlour" data-ar="صالون تجميل هندي">Indian
+                            Beauty Parlour</span>
+                    </h2>
+                    <p class="text-cream/50 font-light leading-relaxed mb-6"
+                        data-en="Muskan Beauty Salon has been a trusted name in Riyadh's Indian community for over 8 years. Located on Prince Faisal Bin Turki Bin Abdulaziz Street in Al Wizarat, we offer authentic Indian beauty services that feel just like home."
+                        data-ar="كان صالون مسكان بيوتي اسماً موثوقاً في الجالية الهندية بالرياض لأكثر من 8 سنوات. نقع في شارع الأمير فيصل بن تركي بن عبدالعزيز في الوزارات.">
+                        Muskan Beauty Salon has been a trusted name in Riyadh's Indian community for over 8 years.
+                        Located on Prince Faisal Bin Turki Bin Abdulaziz Street in Al Wizarat, we offer authentic Indian
+                        beauty services.</p>
+                    <p class="text-cream/50 font-light leading-relaxed mb-8"
+                        data-en="With a 4.6-star rating from 326+ reviews, our skilled Indian beauticians specialize in threading, waxing, bridal makeup, mehndi, facials, and complete party makeovers. Every client leaves feeling beautiful and confident."
+                        data-ar="مع تقييم 4.6 نجوم من أكثر من 326 تقييم، تتخصص خبيرات التجميل الهنديات لدينا في الخيوط والشمع ومكياج العروس والحناء والوجه وإطلالات الحفلات الكاملة.">
+                        With a 4.6-star rating from 326+ reviews, our skilled Indian beauticians specialize in
+                        threading, waxing, bridal makeup, mehndi, facials, and complete party makeovers.</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="glass-gold rounded-xl p-4"><i data-lucide="scissors"
+                                class="w-5 h-5 text-gold-400 mb-2"></i>
+                            <p class="text-cream text-sm font-medium" data-en="Indian Stylists" data-ar="مصففون هنود">
+                                Indian Stylists</p>
+                        </div>
+                        <div class="glass-gold rounded-xl p-4"><i data-lucide="heart"
+                                class="w-5 h-5 text-gold-400 mb-2"></i>
+                            <p class="text-cream text-sm font-medium" data-en="Homely Atmosphere" data-ar="أجواء بيتية">
+                                Homely Atmosphere</p>
+                        </div>
+                        <div class="glass-gold rounded-xl p-4"><i data-lucide="gem"
+                                class="w-5 h-5 text-gold-400 mb-2"></i>
+                            <p class="text-cream text-sm font-medium" data-en="Authentic Products"
+                                data-ar="منتجات أصلية">Authentic Products</p>
+                        </div>
+                        <div class="glass-gold rounded-xl p-4"><i data-lucide="award"
+                                class="w-5 h-5 text-gold-400 mb-2"></i>
+                            <p class="text-cream text-sm font-medium" data-en="Affordable Prices"
+                                data-ar="أسعار معقولة">Affordable Prices</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 3: SERVICES ========== -->
+    <section id="services" class="py-24 bg-navy-800/50 indian-pattern relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold-400/20 to-transparent">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16 animate-in">
+                <div class="inline-flex items-center gap-2 mb-4">
+                    <div class="gold-line"></div><span
+                        class="text-gold-400 text-xs font-medium tracking-[0.2em] uppercase" data-en="What We Offer"
+                        data-ar="ما نقدمه">What We Offer</span>
+                    <div class="gold-line"></div>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-4"><span class="text-cream"
+                        data-en="Our " data-ar="خدماتنا ">Our </span><span class="text-gold-300"
+                        data-en="Speciality Services" data-ar="المتخصصة">Speciality Services</span></h2>
+                <p class="text-cream/50 font-light"
+                    data-en="Authentic Indian beauty treatments delivered with care and precision."
+                    data-ar="علاجات تجميل هندية أصيلة تقدم بعناية ودقة.">Authentic Indian beauty treatments delivered
+                    with care and precision.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="treatment-card relative glass-gold rounded-2xl overflow-hidden group animate-in">
+                    <div class="h-52 overflow-hidden"><img
+                            src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=500&h=300&fit=crop&q=80"
+                            alt="Threading"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3"><i data-lucide="scissors"
+                                class="w-4 h-4 text-gold-400"></i><span
+                                class="text-gold-400 text-[10px] tracking-widest uppercase font-medium"
+                                data-en="Threading" data-ar="خيوط">Threading</span></div>
+                        <h3 class="text-cream text-lg font-medium mb-2" data-en="Threading & Eyebrows"
+                            data-ar="خيوط وحواجب">Threading & Eyebrows</h3>
+                        <p class="text-cream/40 text-sm font-light leading-relaxed mb-4"
+                            data-en="Expert eyebrow shaping, upper lip, chin, and full face threading with precision."
+                            data-ar="تنظيم الحاجبين بدقة، الشفة العليا، الذقن، وخيوط الوجه الكامل.">Expert eyebrow
+                            shaping, upper lip, chin, and full face threading with precision.</p>
+                        <div class="flex items-center justify-between"><span class="text-gold-300 font-semibold">SAR
+                                15–50</span><span class="text-cream/30 text-xs">10–30 min</span></div>
+                    </div>
+                </div>
+                <div class="treatment-card relative glass-gold rounded-2xl overflow-hidden group animate-in"
+                    style="animation-delay:0.1s">
+                    <div class="h-52 overflow-hidden"><img
+                            src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=500&h=300&fit=crop&q=80"
+                            alt="Facial"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3"><i data-lucide="flower-2"
+                                class="w-4 h-4 text-gold-400"></i><span
+                                class="text-gold-400 text-[10px] tracking-widest uppercase font-medium" data-en="Facial"
+                                data-ar="وجه">Facial</span></div>
+                        <h3 class="text-cream text-lg font-medium mb-2" data-en="Gold Facial & Cleanup"
+                            data-ar=" facial ذهبي وتنظيف">Gold Facial & Cleanup</h3>
+                        <p class="text-cream/40 text-sm font-light leading-relaxed mb-4"
+                            data-en="Classic Indian gold facial, fruit facial, and deep cleansing for glowing skin."
+                            data-ar=" facial ذهبي هندي كلاسيكي، فاكهي، وتنظيف عميق لبشرة مشرقة.">Classic Indian gold
+                            facial, fruit facial, and deep cleansing for glowing skin.</p>
+                        <div class="flex items-center justify-between"><span class="text-gold-300 font-semibold">SAR
+                                120–250</span><span class="text-cream/30 text-xs">45–60 min</span></div>
+                    </div>
+                </div>
+                <div class="treatment-card relative glass-gold rounded-2xl overflow-hidden group animate-in"
+                    style="animation-delay:0.2s">
+                    <div class="h-52 overflow-hidden"><img
+                            src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=500&h=300&fit=crop&q=80"
+                            alt="Bridal Makeup"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3"><i data-lucide="crown"
+                                class="w-4 h-4 text-gold-400"></i><span
+                                class="text-gold-400 text-[10px] tracking-widest uppercase font-medium" data-en="Makeup"
+                                data-ar="مكياج">Makeup</span></div>
+                        <h3 class="text-cream text-lg font-medium mb-2" data-en="Party & Event Makeup"
+                            data-ar="مكياج حفلات ومناسبات">Party & Event Makeup</h3>
+                        <p class="text-cream/40 text-sm font-light leading-relaxed mb-4"
+                            data-en="Indian-style party makeup, engagement looks, and festive glam for every occasion."
+                            data-ar="مكياج حفلات هندي، إطلالات الخطوبة، وسحر الاحتفالات لكل مناسبة.">Indian-style party
+                            makeup, engagement looks, and festive glam for every occasion.</p>
+                        <div class="flex items-center justify-between"><span class="text-gold-300 font-semibold">SAR
+                                200–400</span><span class="text-cream/30 text-xs">60–90 min</span></div>
+                    </div>
+                </div>
+                <div class="treatment-card relative glass-gold rounded-2xl overflow-hidden group animate-in">
+                    <div class="h-52 overflow-hidden"><img
+                            src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=500&h=300&fit=crop&q=80"
+                            alt="Mehndi"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3"><i data-lucide="sparkles"
+                                class="w-4 h-4 text-gold-400"></i><span
+                                class="text-gold-400 text-[10px] tracking-widest uppercase font-medium" data-en="Mehndi"
+                                data-ar="حناء">Mehndi</span></div>
+                        <h3 class="text-cream text-lg font-medium mb-2" data-en="Mehndi / Henna Design"
+                            data-ar="تصميم حناء / ميهندي">Mehndi / Henna Design</h3>
+                        <p class="text-cream/40 text-sm font-light leading-relaxed mb-4"
+                            data-en="Traditional Indian mehndi for brides, parties, and festivals. Intricate hand & feet designs."
+                            data-ar="حناء هندية تقليدية للعرائس والحفلات والأعياد. تصاميم معقدة لليدين والقدمين.">
+                            Traditional Indian mehndi for brides, parties, and festivals. Intricate hand & feet designs.
+                        </p>
+                        <div class="flex items-center justify-between"><span class="text-gold-300 font-semibold">SAR
+                                100–800</span><span class="text-cream/30 text-xs">30–180 min</span></div>
+                    </div>
+                </div>
+                <div class="treatment-card relative glass-gold rounded-2xl overflow-hidden group animate-in"
+                    style="animation-delay:0.1s">
+                    <div class="h-52 overflow-hidden"><img
+                            src="https://images.unsplash.com/photo-1560869713-7d0a29430803?w=500&h=300&fit=crop&q=80"
+                            alt="Hair Styling"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3"><i data-lucide="wind"
+                                class="w-4 h-4 text-gold-400"></i><span
+                                class="text-gold-400 text-[10px] tracking-widest uppercase font-medium" data-en="Hair"
+                                data-ar="الشعر">Hair</span></div>
+                        <h3 class="text-cream text-lg font-medium mb-2" data-en="Hair Styling & Straightening"
+                            data-ar="تصفيف و فرد الشعر">Hair Styling & Straightening</h3>
+                        <p class="text-cream/40 text-sm font-light leading-relaxed mb-4"
+                            data-en="Curling, straightening, buns, braids, and blowouts for every occasion."
+                            data-ar="تمليس، فرد، كعكات، ضفائر، وتجفيف لكل مناسبة.">Curling, straightening, buns, braids,
+                            and blowouts for every occasion.</p>
+                        <div class="flex items-center justify-between"><span class="text-gold-300 font-semibold">SAR
+                                80–300</span><span class="text-cream/30 text-xs">30–90 min</span></div>
+                    </div>
+                </div>
+                <div class="treatment-card relative glass-gold rounded-2xl overflow-hidden group animate-in"
+                    style="animation-delay:0.2s">
+                    <div class="h-52 overflow-hidden"><img
+                            src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&h=300&fit=crop&q=80"
+                            alt="Waxing"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3"><i data-lucide="droplets"
+                                class="w-4 h-4 text-gold-400"></i><span
+                                class="text-gold-400 text-[10px] tracking-widest uppercase font-medium" data-en="Waxing"
+                                data-ar="شمع">Waxing</span></div>
+                        <h3 class="text-cream text-lg font-medium mb-2" data-en="Full Body Waxing"
+                            data-ar="شمع كامل للجسم">Full Body Waxing</h3>
+                        <p class="text-cream/40 text-sm font-light leading-relaxed mb-4"
+                            data-en="Full arms, legs, underarms, and body waxing with premium wax for smooth skin."
+                            data-ar="شمع كامل للذراعين والساقين وتحت الإبط والجسم بشمع فاخر لبشرة ناعمة.">Full arms,
+                            legs, underarms, and body waxing with premium wax for smooth skin.</p>
+                        <div class="flex items-center justify-between"><span class="text-gold-300 font-semibold">SAR
+                                50–350</span><span class="text-cream/30 text-xs">20–90 min</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 4: BRIDAL ========== -->
+    <section id="bridal" class="py-24 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold-400/20 to-transparent">
+        </div>
+        <div class="absolute inset-0"><img
+                src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1920&h=900&fit=crop&q=80" alt=""
+                class="w-full h-full object-cover opacity-8"></div>
+        <div class="absolute top-1/3 left-0 w-80 h-80 bg-gold-400/5 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="animate-in">
+                    <div class="inline-flex items-center gap-2 mb-4">
+                        <div class="gold-line"></div><span
+                            class="text-gold-400 text-xs font-medium tracking-[0.2em] uppercase"
+                            data-en="Bridal Packages" data-ar="باقات العروس">Bridal Packages</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-6">
+                        <span class="text-cream" data-en="Your Dream Indian " data-ar="إطلالة عروسك الهندية ">Your Dream
+                            Indian </span>
+                        <span class="text-gold-300" data-en="Bridal Look" data-ar="التي تحلمين بها">Bridal Look</span>
+                    </h2>
+                    <p class="text-cream/50 font-light leading-relaxed mb-8"
+                        data-en="Our bridal specialists create breathtaking Indian bridal makeovers — from heavy traditional looks with bold eyes and red lips to soft contemporary styles. Complete with mehndi, hairstyling, and saree/lehenga draping assistance."
+                        data-ar="ينشئ خبراء العروس لدينا تحولات مذهلة للعروس الهندية — من الإطلالات التقليدية الثقيلة بعيون جريئة وشفاه حمراء إلى الأنماط المعاصرة الناعمة. مع حناء وتصفيف شعر ومساعدة في ارتداء الساري واللنجا.">
+                        Our bridal specialists create breathtaking Indian bridal makeovers — from heavy traditional
+                        looks with bold eyes and red lips to soft contemporary styles.</p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-gold-400/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="check" class="w-4 h-4 text-gold-400"></i></div>
+                            <div>
+                                <p class="text-cream font-medium text-sm" data-en="Mehndi + Makeup + Hair Combo"
+                                    data-ar="باقة حناء + مكياج + شعر">Mehndi + Makeup + Hair Combo</p>
+                                <p class="text-cream/40 text-xs mt-1" data-en="Everything under one roof"
+                                    data-ar="كل شيء تحت سقف واحد">Everything under one roof</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-gold-400/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="check" class="w-4 h-4 text-gold-400"></i></div>
+                            <div>
+                                <p class="text-cream font-medium text-sm" data-en="Saree / Lehenga Draping Help"
+                                    data-ar="مساعدة في ارتداء الساري / اللنجا">Saree / Lehenga Draping Help</p>
+                                <p class="text-cream/40 text-xs mt-1" data-en="Perfect drape every time"
+                                    data-ar="لفة مثالية في كل مرة">Perfect drape every time</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-gold-400/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="check" class="w-4 h-4 text-gold-400"></i></div>
+                            <div>
+                                <p class="text-cream font-medium text-sm" data-en="On-Location Service Available"
+                                    data-ar="خدمة في الموقع متاحة">On-Location Service Available</p>
+                                <p class="text-cream/40 text-xs mt-1" data-en="We come to your venue in Riyadh"
+                                    data-ar="نأتي إلى مكان الاحتفال في الرياض">We come to your venue in Riyadh</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="tel:+966539868999"
+                        class="inline-flex items-center gap-2 bg-gradient-to-r from-gold-400 to-gold-500 text-navy-900 px-8 py-3.5 rounded-full text-sm font-semibold hover:from-gold-300 hover:to-gold-400 transition-all shadow-xl shadow-gold-500/20">
+                        <span data-en="Book Bridal Package" data-ar="احجزي باقة العروس">Book Bridal Package</span><i
+                            data-lucide="phone" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                <div class="animate-in grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <div class="rounded-2xl overflow-hidden border border-gold-400/15"><img
+                                src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=400&h=500&fit=crop&q=80"
+                                alt="Bridal"
+                                class="w-full h-64 object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="glass-gold rounded-2xl p-5 text-center">
+                            <p class="text-gold-300 text-2xl font-bold">500+</p>
+                            <p class="text-cream/40 text-xs mt-1" data-en="Brides Served" data-ar="عروس تم خدمتهن">
+                                Brides Served</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="glass-gold rounded-2xl p-5 text-center">
+                            <p class="text-gold-300 text-2xl font-bold">4.8<span class="text-sm">★</span></p>
+                            <p class="text-cream/40 text-xs mt-1" data-en="Bridal Rating" data-ar="تقييم العروس">Bridal
+                                Rating</p>
+                        </div>
+                        <div class="rounded-2xl overflow-hidden border border-gold-400/15"><img
+                                src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=400&h=500&fit=crop&q=80"
+                                alt="Mehndi"
+                                class="w-full h-64 object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 5: GALLERY ========== -->
+    <section id="gallery" class="py-24 bg-navy-800/50 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold-400/20 to-transparent">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 animate-in">
+                <div class="inline-flex items-center gap-2 mb-4">
+                    <div class="gold-line"></div><span
+                        class="text-gold-400 text-xs font-medium tracking-[0.2em] uppercase" data-en="Our Work"
+                        data-ar="أعمالنا">Our Work</span>
+                    <div class="gold-line"></div>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-4"><span class="text-cream"
+                        data-en="The " data-ar="الـ">The </span><span class="text-gold-300" data-en="Gallery"
+                        data-ar="معرض الصور">Gallery</span></h2>
+            </div>
+            <div class="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
+                <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer break-inside-avoid"><img
+                        src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=500&h=650&fit=crop&q=80"
+                        alt="Salon" class="w-full object-cover transition-transform duration-700">
+                    <div
+                        class="gallery-overlay absolute inset-0 bg-navy-900/60 flex items-center justify-center opacity-0 transition-opacity duration-300">
+                        <i data-lucide="expand" class="w-8 h-8 text-gold-300"></i></div>
+                </div>
+                <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer break-inside-avoid"><img
+                        src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=500&h=400&fit=crop&q=80"
+                        alt="Facial" class="w-full object-cover transition-transform duration-700">
+                    <div
+                        class="gallery-overlay absolute inset-0 bg-navy-900/60 flex items-center justify-center opacity-0 transition-opacity duration-300">
+                        <i data-lucide="expand" class="w-8 h-8 text-gold-300"></i></div>
+                </div>
+                <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer break-inside-avoid"><img
+                        src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=500&h=550&fit=crop&q=80"
+                        alt="Styling" class="w-full object-cover transition-transform duration-700">
+                    <div
+                        class="gallery-overlay absolute inset-0 bg-navy-900/60 flex items-center justify-center opacity-0 transition-opacity duration-300">
+                        <i data-lucide="expand" class="w-8 h-8 text-gold-300"></i></div>
+                </div>
+                <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer break-inside-avoid"><img
+                        src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=500&h=500&fit=crop&q=80"
+                        alt="Interior" class="w-full object-cover transition-transform duration-700">
+                    <div
+                        class="gallery-overlay absolute inset-0 bg-navy-900/60 flex items-center justify-center opacity-0 transition-opacity duration-300">
+                        <i data-lucide="expand" class="w-8 h-8 text-gold-300"></i></div>
+                </div>
+                <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer break-inside-avoid"><img
+                        src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&h=700&fit=crop&q=80"
+                        alt="Nails" class="w-full object-cover transition-transform duration-700">
+                    <div
+                        class="gallery-overlay absolute inset-0 bg-navy-900/60 flex items-center justify-center opacity-0 transition-opacity duration-300">
+                        <i data-lucide="expand" class="w-8 h-8 text-gold-300"></i></div>
+                </div>
+                <div class="gallery-item relative rounded-2xl overflow-hidden cursor-pointer break-inside-avoid"><img
+                        src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500&h=450&fit=crop&q=80"
+                        alt="Makeup" class="w-full object-cover transition-transform duration-700">
+                    <div
+                        class="gallery-overlay absolute inset-0 bg-navy-900/60 flex items-center justify-center opacity-0 transition-opacity duration-300">
+                        <i data-lucide="expand" class="w-8 h-8 text-gold-300"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 6: TESTIMONIALS ========== -->
+    <section id="testimonials" class="py-24 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold-400/20 to-transparent">
+        </div>
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gold-400/3 rounded-full blur-3xl">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16 animate-in">
+                <div class="inline-flex items-center gap-2 mb-4">
+                    <div class="gold-line"></div><span
+                        class="text-gold-400 text-xs font-medium tracking-[0.2em] uppercase" data-en="Testimonials"
+                        data-ar="آراء العملاء">Testimonials</span>
+                    <div class="gold-line"></div>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-4"><span class="text-cream"
+                        data-en="What Our Clients " data-ar="ماذا تقول عميلاتنا ">What Our Clients </span><span
+                        class="text-gold-300" data-en="Say" data-ar="عننا">Say</span></h2>
+                <div class="flex items-center justify-center gap-1 mt-4">
+                    <i data-lucide="star" class="w-5 h-5 text-gold-400 fill-gold-400"></i><i data-lucide="star"
+                        class="w-5 h-5 text-gold-400 fill-gold-400"></i><i data-lucide="star"
+                        class="w-5 h-5 text-gold-400 fill-gold-400"></i><i data-lucide="star"
+                        class="w-5 h-5 text-gold-400 fill-gold-400"></i><i data-lucide="star"
+                        class="w-5 h-5 text-gold-400/70"></i>
+                    <span class="text-gold-300 font-semibold ml-2">4.6</span>
+                    <span class="text-cream/40 text-sm" data-en="· 326 reviews" data-ar="· 326 تقييم">· 326
+                        reviews</span>
+                </div>
+            </div>
+            <div class="relative max-w-4xl mx-auto">
+                <div class="overflow-hidden rounded-2xl">
+                    <div id="testimonialTrack" class="testimonial-track flex">
+                        <div class="w-full flex-shrink-0 px-4">
+                            <div class="glass-gold rounded-2xl p-8 sm:p-10 text-center"><i data-lucide="quote"
+                                    class="w-10 h-10 text-gold-400/30 mx-auto mb-6"></i>
+                                <p class="text-cream/80 text-base sm:text-lg font-light leading-relaxed mb-8 italic">
+                                    "Best Indian beauty parlour in Riyadh! Their threading is so precise and painless.
+                                    I've been going to Muskan for 3 years and wouldn't go anywhere else. The ladies are
+                                    so friendly and skilled."</p>
+                                <div class="flex items-center justify-center gap-4"><img
+                                        src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&h=80&fit=crop&q=80"
+                                        alt="Client"
+                                        class="w-12 h-12 rounded-full object-cover border-2 border-gold-400/30">
+                                    <div class="text-left">
+                                        <p class="text-cream font-medium text-sm">Priya Sharma</p>
+                                        <p class="text-cream/40 text-xs" data-en="Regular Client" data-ar="عميلة دائمة">
+                                            Regular Client</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full flex-shrink-0 px-4">
+                            <div class="glass-gold rounded-2xl p-8 sm:p-10 text-center"><i data-lucide="quote"
+                                    class="w-10 h-10 text-gold-400/30 mx-auto mb-6"></i>
+                                <p class="text-cream/80 text-base sm:text-lg font-light leading-relaxed mb-8 italic">
+                                    "Muskan did my bridal mehndi and makeup and it was beyond my expectations! The
+                                    mehndi was so detailed and the makeup lasted the entire function. Affordable prices
+                                    too!"</p>
+                                <div class="flex items-center justify-center gap-4"><img
+                                        src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&q=80"
+                                        alt="Client"
+                                        class="w-12 h-12 rounded-full object-cover border-2 border-gold-400/30">
+                                    <div class="text-left">
+                                        <p class="text-cream font-medium text-sm">Anjali Menon</p>
+                                        <p class="text-cream/40 text-xs" data-en="Bridal Client" data-ar="عميلة عروس">
+                                            Bridal Client</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full flex-shrink-0 px-4">
+                            <div class="glass-gold rounded-2xl p-8 sm:p-10 text-center"><i data-lucide="quote"
+                                    class="w-10 h-10 text-gold-400/30 mx-auto mb-6"></i>
+                                <p class="text-cream/80 text-base sm:text-lg font-light leading-relaxed mb-8 italic">"I
+                                    go for waxing and facials regularly. The gold facial is amazing — my skin feels so
+                                    fresh. Very clean and hygienic salon. Staff is always welcoming. Highly recommend!"
+                                </p>
+                                <div class="flex items-center justify-center gap-4"><img
+                                        src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=80&h=80&fit=crop&q=80"
+                                        alt="Client"
+                                        class="w-12 h-12 rounded-full object-cover border-2 border-gold-400/30">
+                                    <div class="text-left">
+                                        <p class="text-cream font-medium text-sm">Deepa Nair</p>
+                                        <p class="text-cream/40 text-xs" data-en="Regular Client" data-ar="عميلة دائمة">
+                                            Regular Client</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center gap-4 mt-8">
+                    <button onclick="slideTestimonial(-1)"
+                        class="w-10 h-10 rounded-full border border-gold-400/30 flex items-center justify-center text-gold-300 hover:bg-gold-400/10 transition-all"><i
+                            data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                    <div class="flex gap-2" id="testimonialDots"><button
+                            class="w-2.5 h-2.5 rounded-full bg-gold-400 transition-all"
+                            onclick="goToTestimonial(0)"></button><button
+                            class="w-2.5 h-2.5 rounded-full bg-gold-400/30 transition-all"
+                            onclick="goToTestimonial(1)"></button><button
+                            class="w-2.5 h-2.5 rounded-full bg-gold-400/30 transition-all"
+                            onclick="goToTestimonial(2)"></button></div>
+                    <button onclick="slideTestimonial(1)"
+                        class="w-10 h-10 rounded-full border border-gold-400/30 flex items-center justify-center text-gold-300 hover:bg-gold-400/10 transition-all"><i
+                            data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 7: PRICING ========== -->
+    <section id="pricing" class="py-24 bg-navy-800/50 indian-pattern relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold-400/20 to-transparent">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16 animate-in">
+                <div class="inline-flex items-center gap-2 mb-4">
+                    <div class="gold-line"></div><span
+                        class="text-gold-400 text-xs font-medium tracking-[0.2em] uppercase" data-en="Price List"
+                        data-ar="قائمة الأسعار">Price List</span>
+                    <div class="gold-line"></div>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-4"><span class="text-cream"
+                        data-en="Affordable " data-ar="أسعار ">Affordable </span><span class="text-gold-300"
+                        data-en="Beauty Packages" data-ar="باقات التجميل">Beauty Packages</span></h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <div class="glass-gold rounded-2xl p-8 animate-in flex flex-col">
+                    <div class="mb-6">
+                        <p class="text-gold-400 text-xs tracking-widest uppercase font-medium mb-2" data-en="Basic"
+                            data-ar="أساسية">Basic</p><span class="text-cream text-4xl font-bold">SAR 150</span>
+                        <p class="text-cream/30 text-xs mt-2" data-en="per session" data-ar="للجلسة">per session</p>
+                    </div>
+                    <div class="gold-line mb-6"></div>
+                    <ul class="space-y-3 mb-8 flex-1">
+                        <li class="flex items-center gap-3 text-cream/60 text-sm"><i data-lucide="check-circle-2"
+                                class="w-4 h-4 text-gold-400 flex-shrink-0"></i><span data-en="Eyebrow Threading"
+                                data-ar="خيوط الحاجبين">Eyebrow Threading</span></li>
+                        <li class="flex items-center gap-3 text-cream/60 text-sm"><i data-lucide="check-circle-2"
+                                class="w-4 h-4 text-gold-400 flex-shrink-0"></i><span data-en="Upper Lip Threading"
+                                data-ar="خيوط الشفة العليا">Upper Lip Threading</span></li>
+                        <li class="flex items-center gap-3 text-cream/60 text-sm"><i data-lucide="check-circle-2"
+                                class="w-4 h-4 text-gold-400 flex-shrink-0"></i><span data-en="Basic Cleanup"
+                                data-ar="تنظيف أساسي">Basic Cleanup</span></li>
+                        <li class="flex items-center gap-3 text-cream/60 text-sm"><i data-lucide="check-circle-2"
+                                class="w-4 h-4 text-gold-400 flex-shrink-0"></i><span data-en="Hair Blow Dry"
+                                data-ar="تجفيف الشعر">Hair Blow Dry</span></li>
+                    </ul>
+                    <a href="tel:+966539868999"
+                        class="block text-center border border-gold-400/30 text-gold-300 py-3 rounded-xl text-sm font-medium hover:bg-gold-400/10 transition-all"
+                        data-en="Book Now" data-ar="احجزي الآن">Book Now</a>
+                </div>
+                <div class="relative animate-in" style="animation-delay:0.1s">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-gold-400 to-gold-500 text-navy-900 px-4 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase float-anim"
+                        data-en="Most Popular" data-ar="الأكثر شعبية">Most Popular</div>
+                    <div
+                        class="rounded-2xl p-8 flex flex-col h-full border-2 border-gold-400/40 bg-gradient-to-b from-gold-400/10 to-navy-800/80 backdrop-blur-xl">
+                        <div class="mb-6">
+                            <p class="text-gold-300 text-xs tracking-widest uppercase font-medium mb-2"
+                                data-en="Premium" data-ar="مميزة">Premium</p><span
+                                class="text-gold-300 text-4xl font-bold">SAR 350</span>
+                            <p class="text-cream/30 text-xs mt-2" data-en="per session" data-ar="للجلسة">per session</p>
+                        </div>
+                        <div class="gold-line mb-6"></div>
+                        <ul class="space-y-3 mb-8 flex-1">
+                            <li class="flex items-center gap-3 text-cream/70 text-sm"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-gold-400 flex-shrink-0"></i><span data-en="Full Face Threading"
+                                    data-ar="خيوط الوجه الكامل">Full Face Threading</span></li>
+                            <li class="flex items-center gap-3 text-cream/70 text-sm"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-gold-400 flex-shrink-0"></i><span data-en="Gold Facial"
+                                    data-ar=" facial ذهبي">Gold Facial</span></li>
+                            <li class="flex items-center gap-3 text-cream/70 text-sm"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-gold-400 flex-shrink-0"></i><span data-en="Half Arms Wax"
+                                    data-ar="شمع نصف الذراعين">Half Arms Wax</span></li>
+                            <li class="flex items-center gap-3 text-cream/70 text-sm"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-gold-400 flex-shrink-0"></i><span data-en="Party Makeup"
+                                    data-ar="مكياج حفلة">Party Makeup</span></li>
+                            <li class="flex items-center gap-3 text-cream/70 text-sm"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-gold-400 flex-shrink-0"></i><span data-en="Hair Styling"
+                                    data-ar="تصفيف الشعر">Hair Styling</span></li>
+                        </ul>
+                        <a href="tel:+966539868999"
+                            class="block text-center bg-gradient-to-r from-gold-400 to-gold-500 text-navy-900 py-3 rounded-xl text-sm font-semibold hover:from-gold-300 hover:to-gold-400 transition-all shadow-lg shadow-gold-500/20"
+                            data-en="Book Now" data-ar="احجزي الآن">Book Now</a>
+                    </div>
+                </div>
+                <div class="glass-gold rounded-2xl p-8 animate-in flex flex-col" style="animation-delay:0.2s">
+                    <div class="mb-6">
+                        <p class="text-gold-400 text-xs tracking-widest uppercase font-medium mb-2" data-en="Bridal"
+                            data-ar="العروس">Bridal</p><span class="text-cream text-4xl font-bold">SAR 1,200</span>
+                        <p class="text-cream/30 text-xs mt-2" data-en="complete package" data-ar="باقة كاملة">complete
+                            package</p>
+                    </div>
+                    <div class="gold-line mb-6"></div>
+                    <ul class="space-y-3 mb-8 flex-1">
+                        <li class="flex items-center gap-3 text-cream/60 text-sm"><i data-lucide="check-circle-2"
+                                class="w-4 h-4 text-gold-400 flex-shrink-0"></i><span
+                                data-en="Bridal Mehndi (Hands+Feet)" data-ar="حناء العروس (يد+قدم)">Bridal Mehndi
+                                (Hands+Feet)</span></li>
+                        <li class="flex items-center gap-3 text-cream/60 text-sm"><i data-lucide="check-circle-2"
+                                class="w-4 h-4 text-gold-400 flex-shrink-0"></i><span data-en="Heavy Bridal Makeup"
+                                data-ar="مكياج عروس ثقيل">Heavy Bridal Makeup</span></li>
+                        <li class="flex items-center gap-3 text-cream/60 text-sm"><i data-lucide="check-circle-2"
+                                class="w-4 h-4 text-gold-400 flex-shrink-0"></i><span data-en="Bridal Hair Styling"
+                                data-ar="تصفيف شعر العروس">Bridal Hair Styling</span></li>
+                        <li class="flex items-center gap-3 text-cream/60 text-sm"><i data-lucide="check-circle-2"
+                                class="w-4 h-4 text-gold-400 flex-shrink-0"></i><span data-en="Full Face Threading"
+                                data-ar="خيوط الوجه الكامل">Full Face Threading</span></li>
+                        <li class="flex items-center gap-3 text-cream/60 text-sm"><i data-lucide="check-circle-2"
+                                class="w-4 h-4 text-gold-400 flex-shrink-0"></i><span data-en="Saree Draping Assist"
+                                data-ar="مساعدة ارتداء الساري">Saree Draping Assist</span></li>
+                    </ul>
+                    <a href="tel:+966539868999"
+                        class="block text-center border border-gold-400/30 text-gold-300 py-3 rounded-xl text-sm font-medium hover:bg-gold-400/10 transition-all"
+                        data-en="Book Bridal" data-ar="احجزي باقة العروس">Book Bridal</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 8: OFFERS ========== -->
+    <section id="events" class="py-24 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold-400/20 to-transparent">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 animate-in">
+                <div class="inline-flex items-center gap-2 mb-4">
+                    <div class="gold-line"></div><span
+                        class="text-gold-400 text-xs font-medium tracking-[0.2em] uppercase" data-en="Special Offers"
+                        data-ar="عروض خاصة">Special Offers</span>
+                    <div class="gold-line"></div>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-4"><span class="text-cream"
+                        data-en="Current " data-ar="عروض ">Current </span><span class="text-gold-300" data-en="Offers"
+                        data-ar="حالية">Offers</span></h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                <div class="animate-in relative rounded-2xl overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=700&h=400&fit=crop&q=80"
+                        alt="Offer"
+                        class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/60 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <div
+                            class="inline-flex items-center gap-2 bg-gold-400/20 border border-gold-400/30 rounded-full px-3 py-1 mb-3">
+                            <span class="text-gold-300 text-[10px] font-bold tracking-wider uppercase"
+                                data-en="This Month" data-ar="هذا الشهر">This Month</span></div>
+                        <h3 class="text-cream text-xl font-semibold mb-2" data-en="Facial + Threading Combo"
+                            data-ar="باقة facial + خيوط">Facial + Threading Combo</h3>
+                        <p class="text-cream/50 text-sm font-light mb-4"
+                            data-en="Get any facial + full face threading for just SAR 150. Save up to SAR 100!"
+                            data-ar="احصلي على أي facial + خيوط وجه كامل بسعر 150 ريال فقط. وفري حتى 100 ريال!">Get any
+                            facial + full face threading for just SAR 150. Save up to SAR 100!</p>
+                        <a href="tel:+966539868999"
+                            class="inline-flex items-center gap-2 text-gold-300 text-sm font-medium hover:text-gold-200 transition-colors"><span
+                                data-en="Call to Book" data-ar="اتصلي للحجز">Call to Book</span><i
+                                data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+                <div class="animate-in relative rounded-2xl overflow-hidden group" style="animation-delay:0.1s">
+                    <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=700&h=400&fit=crop&q=80"
+                        alt="Bridal Offer"
+                        class="w-full h-72 object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/60 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <div
+                            class="inline-flex items-center gap-2 bg-gold-400/20 border border-gold-400/30 rounded-full px-3 py-1 mb-3">
+                            <span class="text-gold-300 text-[10px] font-bold tracking-wider uppercase"
+                                data-en="Group Discount" data-ar="خصم جماعي">Group Discount</span></div>
+                        <h3 class="text-cream text-xl font-semibold mb-2" data-en="Ladies' Party Special"
+                            data-ar="عرض حفلة السيدات">Ladies' Party Special</h3>
+                        <p class="text-cream/50 text-sm font-light mb-4"
+                            data-en="5+ ladies booking together get 15% off on all services. Perfect for Eid & Diwali parties!"
+                            data-ar="5+ سيدات يحجزن معاً يحصلن على خصم 15% على جميع الخدمات. مثالي لحفلات العيد وديوالي!">
+                            5+ ladies booking together get 15% off. Perfect for Eid & Diwali parties!</p>
+                        <a href="tel:+966539868999"
+                            class="inline-flex items-center gap-2 text-gold-300 text-sm font-medium hover:text-gold-200 transition-colors"><span
+                                data-en="Book Now" data-ar="احجزي الآن">Book Now</span><i data-lucide="arrow-right"
+                                class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 9: CONTACT ========== -->
+    <section id="contact" class="py-24 bg-navy-800/50 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold-400/20 to-transparent">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 animate-in">
+                <div class="inline-flex items-center gap-2 mb-4">
+                    <div class="gold-line"></div><span
+                        class="text-gold-400 text-xs font-medium tracking-[0.2em] uppercase" data-en="Find Us"
+                        data-ar="موقعنا">Find Us</span>
+                    <div class="gold-line"></div>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-4"><span class="text-cream"
+                        data-en="Visit " data-ar="زوري ">Visit </span><span class="text-gold-300"
+                        data-en="Muskan Beauty" data-ar="مسكان بيوتي">Muskan Beauty</span></h2>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="animate-in rounded-2xl overflow-hidden border border-gold-400/15 h-96 lg:h-auto">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3624.674712259736!2d46.7218!3d24.6916!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sAl+Wizarat%2C+Riyadh!5e0!3m2!1sen!2ssa!4v1700000000000!5m2!1sen!2ssa"
+                        width="100%" height="100%"
+                        style="border:0;min-height:400px;filter:invert(90%) hue-rotate(180deg) brightness(0.8) contrast(1.2);"
+                        allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="animate-in flex flex-col justify-center gap-6">
+                    <div class="glass-gold rounded-2xl p-6 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-gold-400/10 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-gold-400"></i></div>
+                        <div>
+                            <p class="text-cream font-medium text-sm mb-1" data-en="Our Address" data-ar="عنواننا">Our
+                                Address</p>
+                            <p class="text-cream/50 text-sm font-light"
+                                data-en="Prince Faisal Bin Turki Bin Abdulaziz St, Al Wizarat, Riyadh 12626, Saudi Arabia"
+                                data-ar="شارع الأمير فيصل بن تركي بن عبدالعزيز، الوزارات، الرياض 12626، المملكة العربية السعودية">
+                                Prince Faisal Bin Turki Bin Abdulaziz St, Al Wizarat, Riyadh 12626, Saudi Arabia</p>
+                        </div>
+                    </div>
+                    <div class="glass-gold rounded-2xl p-6 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-gold-400/10 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="clock" class="w-5 h-5 text-gold-400"></i></div>
+                        <div>
+                            <p class="text-cream font-medium text-sm mb-1" data-en="Working Hours"
+                                data-ar="ساعات العمل">Working Hours</p>
+                            <p class="text-cream/50 text-sm font-light" data-en="Daily: 9:30 AM – 10:30 PM"
+                                data-ar="يومياً: 9:30 صباحاً – 10:30 مساءً">Daily: 9:30 AM – 10:30 PM</p>
+                            <p class="text-green-400/70 text-xs mt-1" data-en="● Open Now" data-ar="● مفتوح الآن">● Open
+                                Now</p>
+                        </div>
+                    </div>
+                    <div class="glass-gold rounded-2xl p-6 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-gold-400/10 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="phone" class="w-5 h-5 text-gold-400"></i></div>
+                        <div>
+                            <p class="text-cream font-medium text-sm mb-1" data-en="Call Us" data-ar="اتصلي بنا">Call Us
+                            </p><a href="tel:+966539868999"
+                                class="text-gold-300 text-sm font-medium hover:text-gold-200 transition-colors">+966 53
+                                986 8999</a>
+                        </div>
+                    </div>
+                    <div class="glass-gold rounded-2xl p-6 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-gold-400/10 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="navigation" class="w-5 h-5 text-gold-400"></i></div>
+                        <div>
+                            <p class="text-cream font-medium text-sm mb-1" data-en="Get Directions"
+                                data-ar="احصلي على الاتجاهات">Get Directions</p><a
+                                href="https://maps.google.com/?q=Muskan+Beauty+Salon+Al+Wizarat+Riyadh" target="_blank"
+                                class="text-gold-300 text-sm font-medium hover:text-gold-200 transition-colors"
+                                data-en="Open in Google Maps →" data-ar="فتح في خرائط جوجل →">Open in Google Maps →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 10: FOOTER ========== -->
+    <footer class="pt-20 pb-8 relative">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold-400/20 to-transparent">
+        </div>
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-96 h-48 bg-gold-400/5 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="lg:col-span-1">
+                    <a href="tel:+966539868999"
+                        class="inline-flex bg-gradient-to-r from-gold-400 to-gold-500 text-navy-900 px-6 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase shadow-lg shadow-gold-500/20 hover:from-gold-300 hover:to-gold-400 transition-all mb-6"><span
+                            data-en="Call Now" data-ar="اتصلي الآن">Call Now</span></a>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-300 to-gold-500 flex items-center justify-center">
+                            <span class="text-navy-900 font-bold text-sm">M</span></div>
+                        <div>
+                            <p class="text-gold-300 font-semibold text-sm">Muskan Beauty</p>
+                            <p class="text-gold-400/50 text-[10px] tracking-[0.2em] uppercase">Indian Salon · Al Wizarat
+                            </p>
+                        </div>
+                    </div>
+                    <p class="text-cream/40 text-sm font-light leading-relaxed mb-6"
+                        data-en="Riyadh's trusted Indian beauty parlour. Where beauty meets tradition."
+                        data-ar="صالون التجميل الهندي الموثوق في الرياض. حيث يلتقي الجمال بالتقاليد.">Riyadh's trusted
+                        Indian beauty parlour. Where beauty meets tradition.</p>
+                    <div class="flex gap-3">
+                        <a href="tel:+966539868999"
+                            class="social-icon w-9 h-9 rounded-full bg-navy-700 border border-gold-400/15 flex items-center justify-center"><svg
+                                class="svg-social" viewBox="0 0 24 24">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                            </svg></a>
+                        <a href="#"
+                            class="social-icon w-9 h-9 rounded-full bg-navy-700 border border-gold-400/15 flex items-center justify-center"><svg
+                                class="svg-social" viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg></a>
+                        <a href="#"
+                            class="social-icon w-9 h-9 rounded-full bg-navy-700 border border-gold-400/15 flex items-center justify-center"><svg
+                                class="svg-social" viewBox="0 0 24 24">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                            </svg></a>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-gold-300 text-xs font-semibold tracking-[0.2em] uppercase mb-6" data-en="Quick Links"
+                        data-ar="روابط سريعة">Quick Links</p>
+                    <ul class="space-y-3">
+                        <li><a href="#about" class="text-cream/40 text-sm hover:text-gold-300 transition-colors"
+                                data-en="About Us" data-ar="من نحن">About Us</a></li>
+                        <li><a href="#services" class="text-cream/40 text-sm hover:text-gold-300 transition-colors"
+                                data-en="Services" data-ar="الخدمات">Services</a></li>
+                        <li><a href="#bridal" class="text-cream/40 text-sm hover:text-gold-300 transition-colors"
+                                data-en="Bridal Packages" data-ar="باقات العروس">Bridal Packages</a></li>
+                        <li><a href="#gallery" class="text-cream/40 text-sm hover:text-gold-300 transition-colors"
+                                data-en="Gallery" data-ar="معرض الصور">Gallery</a></li>
+                        <li><a href="#pricing" class="text-cream/40 text-sm hover:text-gold-300 transition-colors"
+                                data-en="Pricing" data-ar="الأسعار">Pricing</a></li>
+                        <li><a href="#contact" class="text-cream/40 text-sm hover:text-gold-300 transition-colors"
+                                data-en="Contact" data-ar="تواصل">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-gold-300 text-xs font-semibold tracking-[0.2em] uppercase mb-6" data-en="Services"
+                        data-ar="الخدمات">Services</p>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-cream/40 text-sm hover:text-gold-300 transition-colors"
+                                data-en="Threading" data-ar="خيوط">Threading</a></li>
+                        <li><a href="#" class="text-cream/40 text-sm hover:text-gold-300 transition-colors"
+                                data-en="Waxing" data-ar="شمع">Waxing</a></li>
+                        <li><a href="#" class="text-cream/40 text-sm hover:text-gold-300 transition-colors"
+                                data-en="Facials" data-ar=" facial">Facials</a></li>
+                        <li><a href="#" class="text-cream/40 text-sm hover:text-gold-300 transition-colors"
+                                data-en="Mehndi / Henna" data-ar="حناء / ميهندي">Mehndi / Henna</a></li>
+                        <li><a href="#" class="text-cream/40 text-sm hover:text-gold-300 transition-colors"
+                                data-en="Bridal Makeup" data-ar="مكياج العروس">Bridal Makeup</a></li>
+                        <li><a href="#" class="text-cream/40 text-sm hover:text-gold-300 transition-colors"
+                                data-en="Hair Styling" data-ar="تصفيف الشعر">Hair Styling</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-gold-300 text-xs font-semibold tracking-[0.2em] uppercase mb-6" data-en="Visit Us"
+                        data-ar="زورينا">Visit Us</p>
+                    <div class="space-y-4">
+                        <div class="glass-gold rounded-xl p-4">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-gold-400 mb-2"></i>
+                            <p class="text-cream/50 text-xs font-light"
+                                data-en="Prince Faisal Bin Turki St, Al Wizarat, Riyadh 12626"
+                                data-ar="شارع الأمير فيصل بن تركي، الوزارات، الرياض 12626">Prince Faisal Bin Turki St,
+                                Al Wizarat, Riyadh 12626</p>
+                        </div>
+                        <div class="glass-gold rounded-xl p-4">
+                            <i data-lucide="phone" class="w-4 h-4 text-gold-400 mb-2"></i>
+                            <a href="tel:+966539868999"
+                                class="text-gold-300 text-sm font-medium hover:text-gold-200 transition-colors">+966 53
+                                986 8999</a>
+                        </div>
+                        <div class="glass-gold rounded-xl p-4">
+                            <i data-lucide="clock" class="w-4 h-4 text-gold-400 mb-2"></i>
+                            <p class="text-cream/50 text-xs font-light" data-en="Daily: 9:30 AM – 10:30 PM"
+                                data-ar="يومياً: 9:30 صباحاً – 10:30 مساءً">Daily: 9:30 AM – 10:30 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gold-400/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-cream/25 text-xs"
+                    data-en="© 2025 Muskan Beauty Salon — Al Wizarat, Riyadh. All rights reserved."
+                    data-ar="© 2025 مسكان بيوتي — الوزارات، الرياض. جميع الحقوق محفوظة.">© 2025 Muskan Beauty Salon — Al
+                    Wizarat, Riyadh. All rights reserved.</p>
+                <div class="flex items-center gap-2">
+                    <i data-lucide="star" class="w-3 h-3 text-gold-400/40 fill-gold-400/40"></i>
+                    <span class="text-cream/25 text-xs" data-en="4.6★ · 326 Google Reviews"
+                        data-ar="4.6★ · 326 تقييم جوجل">4.6★ · 326 Google Reviews</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        lucide.createIcons();
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => { header.classList.toggle('header-solid', window.scrollY > 80) });
+        const menuToggle = document.getElementById('menuToggle'), menuClose = document.getElementById('menuClose'), mobileMenu = document.getElementById('mobileMenu'), mobileOverlay = document.getElementById('mobileOverlay');
+        function openMobileMenu() { mobileMenu.classList.add('open'); mobileOverlay.classList.add('open'); document.body.style.overflow = 'hidden' }
+        function closeMobileMenu() { mobileMenu.classList.remove('open'); mobileOverlay.classList.remove('open'); document.body.style.overflow = '' }
+        menuToggle.addEventListener('click', openMobileMenu); menuClose.addEventListener('click', closeMobileMenu); mobileOverlay.addEventListener('click', closeMobileMenu);
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeMobileMenu));
+
+        const enquiryModal = document.getElementById('enquiryModal'), enquiryForm = document.getElementById('enquiryForm'), enquirySuccess = document.getElementById('enquirySuccess');
+        function openModal() { enquiryModal.classList.add('open'); document.body.style.overflow = 'hidden'; enquiryForm.classList.remove('hidden'); enquirySuccess.classList.add('hidden') }
+        function closeModal() { enquiryModal.classList.remove('open'); document.body.style.overflow = '' }
+        enquiryModal.addEventListener('click', e => { if (e.target === enquiryModal) closeModal() });
+        function submitEnquiry(e) { e.preventDefault(); enquiryForm.classList.add('hidden'); enquirySuccess.classList.remove('hidden'); lucide.createIcons(); setTimeout(closeModal, 3000) }
+
+        let currentT = 0; const totalT = 3; const tTrack = document.getElementById('testimonialTrack'); const tDots = document.getElementById('testimonialDots').children;
+        function updateT() { tTrack.style.transform = `translateX(-${currentT * 100}%)`; Array.from(tDots).forEach((d, i) => { d.className = `h-2.5 rounded-full transition-all ${i === currentT ? 'bg-gold-400 w-8' : 'bg-gold-400/30 w-2.5'}` }) }
+        function slideTestimonial(dir) { currentT = (currentT + dir + totalT) % totalT; updateT() }
+        function goToTestimonial(i) { currentT = i; updateT() }
+        setInterval(() => slideTestimonial(1), 5000); updateT();
+
+        const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target) } }) }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.animate-in').forEach(el => obs.observe(el));
+
+        let isArabic = false;
+        function toggleLanguage() { isArabic = !isArabic; const html = document.documentElement; html.lang = isArabic ? 'ar' : 'en'; html.dir = isArabic ? 'rtl' : 'ltr'; document.querySelectorAll('[data-en]').forEach(el => { el.textContent = isArabic ? el.getAttribute('data-ar') : el.getAttribute('data-en') }); document.querySelectorAll('[data-en-placeholder]').forEach(el => { el.placeholder = isArabic ? el.getAttribute('data-ar-placeholder') : el.getAttribute('data-en-placeholder') }); document.getElementById('langLabel').textContent = isArabic ? 'English' : 'العربية'; document.getElementById('langLabelMobile').textContent = isArabic ? 'English' : 'العربية'; lucide.createIcons() }
+        document.getElementById('langToggle').addEventListener('click', toggleLanguage);
+        document.getElementById('langToggleMobile').addEventListener('click', toggleLanguage);
+
+        document.querySelectorAll('a[href^="#"]').forEach(a => { a.addEventListener('click', function (e) { const t = document.querySelector(this.getAttribute('href')); if (t) { e.preventDefault(); window.scrollTo({ top: t.offsetTop - 120, behavior: 'smooth' }) } }) });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeMobileMenu() } });
+    </script>
+</body>
+
+</html>
